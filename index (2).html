@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Happy 2nd Anniversary ♡</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fff0f3;--pink:#b95b75;--deep:#8b445b;--soft:#fff8fb;--shadow:#9c52651f}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#663d47;background:
+radial-gradient(circle at 18% 18%, #fff8fb 0, transparent 36%),
+radial-gradient(circle at 85% 78%, #ffd8e5 0, transparent 34%),
+radial-gradient(#eaadc066 1px, transparent 1px), var(--bg);
+background-size:auto,auto,18px 18px,auto; overflow-x:hidden; min-height:100svh;}
+.cat-bg{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.cat-bg img{position:absolute; width:clamp(42px,7vw,76px); border-radius:14px; border:3px solid rgba(255,255,255,.95); box-shadow:0 6px 14px rgba(166,77,102,.16); opacity:.82; transform:rotate(var(--r)); animation:floaty 4s ease-in-out infinite alternate; animation-delay:var(--d);}
+@keyframes floaty{from{transform:translateY(0) rotate(var(--r));} to{transform:translateY(-8px) rotate(calc(var(--r) + 5deg));}}
+main{max-width:620px; margin:0 auto; padding:26px 26px 30px; position:relative; z-index:1;}
+header{text-align:center; background:rgba(255,250,252,.82); backdrop-filter: blur(3px); border-radius:24px; padding:14px 12px 12px; margin-bottom:18px; box-shadow:0 8px 24px var(--shadow);}
+header small{display:block; letter-spacing:2px; text-transform:uppercase; font-size:10px; color:#8f6470; margin-bottom:8px;}
+header h1{margin:0; font:italic clamp(30px,7vw,44px) Georgia,serif; color:#a64d66;}
+.album{background:#fffdfb; border-radius:20px; padding:12px; box-shadow:0 12px 30px var(--shadow); position:relative; overflow:hidden;}
+.tape{position:absolute; top:-10px; left:36%; width:28%; height:22px; background:repeating-linear-gradient(45deg,#efb7ca,#efb7ca 6px,#f9dce6 6px,#f9dce6 12px); transform:rotate(3deg); opacity:.9; z-index:2; border-radius:4px;}
+.stickers{position:absolute; inset:0; pointer-events:none; z-index:3;}
+.sticker{position:absolute; left:var(--x); top:var(--y); font-size:clamp(24px,6vw,40px); filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 6px #bc6d8440); transform:rotate(var(--r)); animation:bob 3s ease-in-out infinite alternate; animation-delay:var(--d);}
+@keyframes bob{to{transform:translateY(-5px) rotate(calc(var(--r) + 7deg));}}
+.stage{height:clamp(300px,60svh,600px); background:#fff3f7; border-radius:16px; overflow:hidden; display:flex; align-items:center; justify-content:center; position:relative;}
+.stage img{width:100%; height:100%; object-fit:contain; display:block; animation:fade .35s ease;}
+@keyframes fade{from{opacity:.25; transform:scale(.985)}to{opacity:1; transform:scale(1)}}
+.controls{display:flex; align-items:center; justify-content:center; gap:16px; margin:18px 0 10px; flex-wrap:wrap;}
+button{border:0; cursor:pointer; background:#fffafc; color:#a64d66; border-radius:999px; padding:12px 16px; font:inherit; box-shadow:0 4px 12px rgba(166,77,102,.12);}
+button:hover{transform:translateY(-1px)}
+#count{font-size:12px; letter-spacing:1.5px; min-width:90px; text-align:center;}
+.dots{display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin:10px auto 16px; max-width:470px;}
+.dots button{width:8px; height:8px; padding:0; background:#dab1be; box-shadow:none; min-width:0;}
+.dots button.active{background:#a64d66; transform:scale(1.5)}
+.utility{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:4px;}
+footer{text-align:center; margin-top:16px; color:#9a7980; font-size:11px;}
+@media (max-width:600px){main{padding:18px 16px 28px} .cat-bg img{width:48px; opacity:.72} .stage{height:clamp(260px,55svh,520px)}}
+</style>
+</head>
+<body>
+<div class="cat-bg" aria-hidden="true"></div>
+<main>
+<header>
+<small>♡ our little corner of the world ♡</small>
+<h1>Happy 2nd anniversary!</h1>
+</header>
+<section class="album" aria-label="Anniversary photo carousel">
+<div class="tape"></div>
+<div class="stickers" aria-hidden="true">
+<span class="sticker" style="--x:-1%;--y:0%;--r:-12deg;--d:.1s">🎀</span>
+<span class="sticker" style="--x:90%;--y:2%;--r:10deg;--d:.5s">🧸</span>
+<span class="sticker" style="--x:2%;--y:34%;--r:-10deg;--d:.8s">💗</span>
+<span class="sticker" style="--x:92%;--y:34%;--r:13deg;--d:.2s">🌷</span>
+<span class="sticker" style="--x:3%;--y:73%;--r:8deg;--d:1s">✨</span>
+<span class="sticker" style="--x:89%;--y:75%;--r:-8deg;--d:.4s">🍓</span>
+</div>
+<div class="stage"><img id="photo" alt="Our memory together"></div>
+</section>
+<div class="controls">
+<button id="prev" aria-label="Previous photo">❮</button>
+<span id="count"></span>
+<button id="next" aria-label="Next photo">❯</button>
+</div>
+<div id="dots" class="dots"></div>
+<div class="utility">
+<button id="play">♡ Pause slideshow</button>
+<button id="music" aria-pressed="false">♫ Pause music</button>
+</div>
+<audio id="bg-audio" src="music.mp3" autoplay loop preload="auto" playsinline></audio>
+<footer>♡ 07.12.2026 ♡</footer>
+</main>
+<script>
+const photos=["photos/new_01.webp", "photos/new_02.webp", "photos/new_03.webp", "photos/new_04.webp", "photos/new_05.webp", "photos/new_06.webp", "photos/new_07.webp", "photos/new_08.webp", "photos/new_09.webp", "photos/new_10.webp", "photos/new_11.webp", "photos/new_12.webp", "photos/new_13.webp", "photos/new_14.webp", "photos/new_15.webp", "photos/new_16.webp", "photos/new_17.webp", "photos/new_18.webp", "photos/new_19.webp", "photos/new_20.webp", "photos/new_21.webp", "photos/new_22.webp", "photos/new_23.webp", "photos/new_24.webp", "photos/new_25.webp", "photos/new_26.webp", "photos/new_27.webp", "photos/new_28.webp", "photos/photo_10_2026-12-08_01-05-38.webp", "photos/photo_11_2026-12-08_01-05-38.webp", "photos/photo_12_2026-12-08_01-05-38.webp", "photos/photo_16_2026-12-08_01-05-38.webp", "photos/photo_18_2026-12-08_01-05-38.webp", "photos/photo_19_2026-12-08_01-05-38.webp", "photos/photo_1_2026-12-08_01-05-38.webp", "photos/photo_20_2026-12-08_01-05-38.webp", "photos/photo_21_2026-12-08_01-05-38.webp", "photos/photo_22_2026-12-08_01-05-38.webp", "photos/photo_23_2026-12-08_01-05-38.webp", "photos/photo_24_2026-12-08_01-05-38.webp", "photos/photo_25_2026-12-08_01-05-38.webp", "photos/photo_26_2026-12-08_01-05-38.webp", "photos/photo_27_2026-12-08_01-05-38.webp", "photos/photo_28_2026-12-08_01-05-38.webp", "photos/photo_29_2026-12-08_01-05-38.webp", "photos/photo_2_2026-12-08_01-05-38.webp", "photos/photo_30_2026-12-08_01-05-38.webp", "photos/photo_31_2026-12-08_01-05-38.webp", "photos/photo_32_2026-12-08_01-05-38.webp", "photos/photo_33_2026-12-08_01-05-38.webp", "photos/photo_34_2026-12-08_01-05-38.webp", "photos/photo_3_2026-12-08_01-05-38.webp", "photos/photo_4_2026-12-08_01-05-38.webp", "photos/photo_5_2026-12-08_01-05-38.webp", "photos/photo_7_2026-12-08_01-05-38.webp"];
+const catAssets=['image(3).webp','image(3).webp','image(3).webp'];
+const $=id=>document.getElementById(id);
+const img=$('photo'), count=$('count'), dotsWrap=$('dots');
+let idx=0, timer=null, playing=true;
+function render(){
+  img.src=photos[idx];
+  count.textContent=`${idx+1} / ${photos.length}`;
+  [...dotsWrap.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
+}
+function next(){idx=(idx+1)%photos.length; render();}
+function prev(){idx=(idx-1+photos.length)%photos.length; render();}
+function buildDots(){dotsWrap.replaceChildren();photos.forEach((_,i)=>{const b=document.createElement('button'); b.setAttribute('aria-label',`Go to photo ${i+1}`); b.onclick=()=>{idx=i; render(); reset();}; dotsWrap.appendChild(b);});}
+buildDots();
+$('next').onclick=()=>{next(); reset();};
+$('prev').onclick=()=>{prev(); reset();};
+function start(){stop(); timer=setInterval(next, 1800); playing=true; $('play').textContent='♡ Pause slideshow';}
+function stop(){if(timer) clearInterval(timer); timer=null; playing=false; $('play').textContent='♡ Play slideshow';}
+function reset(){if(playing) start();}
+$('play').onclick=()=> playing ? stop() : start();
+render(); start();
+async function discover(){try{const host=location.hostname;if(!host.endsWith(".github.io"))return;const owner=host.slice(0,-10);const repo=location.pathname.split("/").filter(Boolean)[0]||host;const res=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/photos`);if(!res.ok)return;const entries=await res.json();if(!Array.isArray(entries))return;const found=entries.filter(x=>x.type==="file"&&/\.(webp|jpe?g|png|gif|avif)$/i.test(x.name)).map(x=>"photos/"+encodeURIComponent(x.name));if(found.length){const current=photos[idx];photos.splice(0,photos.length,...found);idx=Math.max(0,photos.indexOf(current));buildDots();render();}}catch(e){}}
+discover();
+const catBg=document.querySelector('.cat-bg');
+function decorate(){
+  catBg.replaceChildren();
+  const cols = innerWidth < 600 ? [2, 88] : [2, 14, 28, 66, 80, 92];
+  for(let row=0; row<7; row++){
+    cols.forEach((col,k)=>{
+      const it=document.createElement('img');
+      it.src="data:image/webp;base64,UklGRk4NAABXRUJQVlA4WAoAAAAgAAAA8QAAVwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggYAsAAHA/AJ0BKvIAWAA+nT6aSCWjIqEttE6IsBOJQBheFEKCbtqY+CUha2z6fNwH5lPN608aVU6gfQ6LOPiwdQ9vFyzkCQRdMsw1Vo/IJQsUjDaE/o6eL1/TjT7fm6xYfxPi2o5/3RGbsXZ2UwNBqsCmIh63t0JRF5iVZBv7gco2mq9r9mRng/NcGP8fFI6pj1ZuYC3+YOxNL+MkhrxXNAkfhwCCjm/YQztixYJG0pR4eNywrePo12/vw12yG+n+jBCvGZ/uKq1R86RUYBiWEwsmLbf2fASooBT/+8iSzeMqmR+C92C3GHI10TB7NgbTQ19dzoXemM5FJXypdA2LOafcnh9UHsVtyF7l1ASc98LcR6VkuBdDsX4sOX+QRw3rhD/Mb/a5DG81OUJzfUKoljQjQa7Vg3ByfZH6bYutxRnfCGv//KE69+lDC4u4qGg1qBcD7TazYY4j3Xah8Euvidr4E+mXL/NSOT1Nfng+H9sBojY4Qaq8u3AiOuz11oy425CHTpYm5lItwXVaVuJXHsSfZbcQ12PJ6/juIiUsHsEqDz14YPPa/mHdqKozCUGJcdO3gpDnc05tfERrkFvhVjuGnJncKxbZLrFNM2HflZUOBX0oIxf1JJebSe6PM5ixUdKOx2SWGgJUiaJ4G2FbSAy38TaMKyBPie32uMlge2U9qkdE5LJ2YAD+/KXqCF+1Dl6rifwKHVQTlykYFqk51DG3CrgfQ1EbrSIGpRwdaHICga+Izp6jyQFUjtwGmWDZXdnBC8OkphFAkDSocLUCbn3OAbA88ip1ja8UjBMlVaw78pJ8yhFMQpVe5FYjq/ntAaOyNT/5uftyufl1afqeyifY9yqt+WRaYPCjhwhdINuFbs4E63Kh+di35nytGUiz4YKDoPaQCwx75rSdbTbfaFIF1mAZtxBSjWfbUFbXYuU9oIq+TT3mIqoKhlpFZVI1buyNSYzF2kUSqxxVaHfNdwFvfYg+WCePkx6XZ5fREozIqd1yQY75+cgKSJ3LGP+HUtfot3Vsc/OYUVgeslDDLmrRCtfFgYMNlAH1aMKB1L5LDvhzZqxWfRnqQ6ig8SZAD4EdX/limxN+uUsXF5h6cp7LuyMFfJVd1Np27DBa6KUiqnfHDuoBBRxm9e+3IUNYxJ9Fi1AgEcAN74WXLoLwq/Ss+lL7vlVodgKY6dmMzUvEe0aVwaIrx30fSnt0pdZCP/O03CnKHmpzGgwyw68hhzLUmVYBc+y2pjYkacwXaTM7gfzVgczICTDCH7Y4bOMxNsAR/F6zhJo6iMcp5Uk1sZN0u9GXv6p+7fTnQOckjNTneTLDp9wvzZVlEvT5vzJU0BTO6GqvrGYVt7kqWzL/oDmvj2p/TNmUDv7QiPa8hjTYJxSuZ6KUEGMIH5DXdPb3n5yY7cw2uJtYTzvKforEC0QNllES4XxdZq32Q3Z9eYng8A1E5aH++2ziXf05Inhr1GCN2TrqH9qCaOijSSMeKOXHGmph5I5DZB/kIfeeKhqCnJRNvbpSIM0yoOAYz1fKt9NqVBB0zC3Xe+j2OrXqUX5mB4ha13tlbWHLulG0whx8T6a8+QYbonLutKCOLnLPaZNGRkkJ2pFazKVpH44mwlrDSNLb6a+A/HfHX0hqRjgfn31k4gdY2HVy89F5MkwTgo7SSSgH1j3jOngAivcASdvTulqYanx4wTFNvr0ogjH4sEt6UKoDItzDY4XVr+XZcrnsFlod6SfLYC3nMS77k3EaOSQSdW8YaiLm6v9Mt58I1aZBP8HD9EzsRCYiDGn0aaXiyAnye2UKvoYVXSiIpelHXu7JxZIyx73ZSlFejWUEwbZAJ2Jz6DbGh58BwJbm6Jk2SmLMA0i8EgwaxupCZA0jP86AbqnVCRVeinsI8qMZ5/0bhXtrA8hYbttVKkbk3beIkCKdMS5BBzaTLsw6Dnfvath+35AxcQQETMcUq5OoR6n3iCVBdjqH4L70O9k+eQwbTSgSyMJqAUk4yK5iHRdWHOj0334Wwhym9Hvj2PCmCSnMz0fLY3D1W2yUGVo9dy8lQunu8k8Mf91xaqEWpEgRskGk4DM57IMeF3F/eDWClFFhuC2GLfDxinNYN/uT/Es23gKXzPajj1Tm0Z+pkCYjA+mr2tXWCV/1TeKEuRkHa2nq7SD7X0jDu77B4hJYm2jll9DfuUY7VUvVqCBlwk7io3KDJPdSY04ICi5cN2VhWTFjYunkom0vxe4iFkxrudYdK26zoa9auemzdzgJ3psFDBb40tFAHpCH6wg+0hskXDg4pC7Imt0DEAe094zvXRyV+siszo2s8QUduMtojm8jOduegRWhPsvs88N1Hq2ktwoEqkyKmUfb7cMrFR7J1NlsvHVQqnR2iwi6VzxVO4kPzmPCT+pJJp5/yQu7sZe8brZvQPooSdeD9HSdW/EVmWJ+Ygh+pMuEGmiTaon5JtVeRFGXivrICBt5W4nmZ2pdCWWr+Zpc+trAEINX3WaO6WkK/dSaMa/dN0azhyRgX6TWbMpTCntyS/GgIVxcqCYB7KaZqtc4Zo7MePolrKZyybUYtERJoYMqktdkqGLGMCepDb3lDOdja1vYcsRckJL3P68Qu9k0CDSDWeiw25mvoHKDR76zPwXzKBM40YljHqM6pESXVRDAA1Y9QyEuDbiv3RaI7agn6CmyWqsR4wiy2J/4di9KzxwYS/2RNG73LUMalHX2fArz1T3A0BUGJahWVJS2tQ7dhWDtzKsKafdrc6zInjvoisodWAozpeuodVvEY/FeKelfhBAsp5kp+4V7ePz1x366F45PGEosIE9yaujFUg7NtaCd9EDoXqzcQatiIh0YRtGRNhprCBF3c6DgtKqVYKVm4Xlh08yxBJggK6zrfNnxUsJSDEmzUeJmM+Awq4DFxqVqfOXImujaz87WswvaghqtwtUlllX6ndqHaeUlXGfIsJq9qz/ZcSG92yp/gS8itv9XuddbjbtJt1WSpqNGl2iPL5Kb6F3RmZ2VDSVcyDMba+/S4gNu5yrFelycHOIFrYrIbZrX2lwwG70KkwMWXOS9gy1FIiLJad0iguzQottdyY8u8Tm6/Z41s9EdBBjQKKSqk8tISmPv49fHtqc12YWdC+GesFlZUY1PqG2f0JAqUNf5htZ5ooQqUIann7ex4F4gzljOcn4TUclusAUB3nSgxmGUjObzdXaK/sq+TrE/kqxM4d7Bzvpf6fkm6mcrP6uQS3hPzeSahvUjXypWtNArDOv/7s0oPaU/sK1kVX/AC6RWVltA2g73PgV6E5hN47xM1hpsEbGZVNoEChMOePk7nqKUVhOw9PsLOncG7YWI7f2MKEJO87mA8vawhAnQN7MNFoqJzuJgc+35j8yO3gwW577ca83e4S5G80We2V9+xfWWiXi0XphHKWyi6Gzn44vES8W5Bb3U1M+97aO5QD2lP45F9WzlTVwNGKSAYSto7uu3mcDa8UWSXiF7x9wTQUtFfBLrBJ/neBbCgX4Ez5OR4vFLD5jhvQDvH01BwiYrKJq7pYnfKAceRXqJKaFwLCPMRFW2kr8nG0nbeBVPi5tKfpfXMOnVawFjzFeOam1bEhPj3ZkUAdadg3NAz5+ITAYphqOTIflEQrV11J5HBRyRjikTGRJySA/wUiFKVbvoLmfA06sE+flzKCFmuMlX0kYkEsMItTvktCoyRYcxnpHoljoc5YRuqyVZUBopxqzTF7E47HKAt/tKGA1raN8EvtVw9UAgYeeSRhHi3oR4RRwmqS+n8BvcFyN7KWIqLweNUj7LcYJV1VaGCCOAZTZTU/YpJzm/LVgGOA9v4eCisEEF+9DPn8Lsrlvvvl0cIqgwcqKdMeCNc0C1eYAYeW0AvDvbnv6HkdZCoYPwAAAA";
+      it.alt='';
+      it.style.left=col+'%';
+      it.style.top=(row*14 + ((k%2)*6) - 1)+'%';
+      it.style.setProperty('--r', ((row+k)%2 ? '10deg' : '-11deg'));
+      it.style.setProperty('--d', (-row*.3-k*.2)+'s');
+      catBg.appendChild(it);
+    });
+  }
+}
+decorate(); window.addEventListener('resize', decorate);
+const audio=$('bg-audio'), musicBtn=$('music'); audio.volume=.65;
+function syncMusic(){musicBtn.textContent = audio.paused ? '♫ Play music' : '♫ Pause music'; musicBtn.setAttribute('aria-pressed', String(!audio.paused));}
+function tryPlay(){audio.play().catch(()=>{}); syncMusic();}
+musicBtn.onclick=()=>{if(audio.paused) tryPlay(); else audio.pause(); syncMusic();};
+document.addEventListener('click', (e)=>{if(!e.target.closest('#music')) tryPlay();}, {once:true});
+tryPlay(); syncMusic();
+</script>
+</body>
+</html>
